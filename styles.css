@@ -36,3 +36,32 @@ footer{background:#0f3d2e;color:#fff;padding-block:80px 36px}footer h2{max-width
 @media(max-width:720px){header{flex-direction:column;align-items:flex-start;gap:14px}nav{flex-wrap:wrap;gap:8px 18px}.row,.work,.est,ol{grid-template-columns:1fr}.sum{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--sun)}main>section.w:first-child{border-top:0}
+/* Colour system */
+:root{--violet:#4b22c9;--coral:#ff6353;--sun:#ffc531;--teal:#00b39b;--bg:#fdfcff;--ink:#17122b;--soft:#5b5670;--line:#e6e1f2;--btn:#4b22c9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100c22;--ink:#f4f1ff;--soft:#b2abce;--line:#2c2549;--btn:#7349f2}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{--bg:#100c22;--ink:#f4f1ff;--soft:#b2abce;--line:#2c2549;--btn:#7349f2}
+.hero::after{content:"";display:block;height:14px;margin-top:64px;border-radius:99px;background:linear-gradient(90deg,var(--violet) 0 40%,var(--coral) 40% 65%,var(--sun) 65% 85%,var(--teal) 85%)}
+.row h3{border-left:8px solid var(--violet);padding-left:14px;align-self:start}
+.row:nth-of-type(2) h3{border-color:var(--coral)}.row:nth-of-type(3) h3{border-color:var(--sun)}.row:nth-of-type(4) h3{border-color:var(--teal)}.row:nth-of-type(5) h3{border-color:var(--violet)}
+li{border-color:var(--violet)}li:nth-child(2){border-color:var(--coral)}li:nth-child(3){border-color:var(--teal)}
+.sum{background:#4b22c9}.sum .btn{background:var(--sun)}
+footer{background:#2a1370}footer .links a{text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.a{background:var(--coral);color:#2a0703}.b{background:var(--teal);color:#00231e}
+.logo i{background:conic-gradient(var(--violet) 25%,var(--coral) 0 50%,var(--sun) 0 75%,var(--teal) 0);width:18px;height:18px}
+:focus-visible{outline-color:var(--coral)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 16px;font:500 14px inherit;font-family:inherit;cursor:pointer}
+/* Hamburger menu */
+.burger{display:none}
+@media(max-width:720px){
+header{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+.logo{margin-right:auto}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:none;border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer}
+.burger i{height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.js nav{display:none;order:4;width:100%;flex-direction:column;gap:0}
+.js nav.open{display:flex}
+nav a,.js nav a:not(:last-child){display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:20px}
+}
