@@ -7,16 +7,22 @@ Official website for **Kcreatives**, an independent, founder-led creative studio
 
 ## Experience architecture
 
-The website is organised around a straightforward client journey:
-
 | Page | Role |
 | --- | --- |
 | `index.html` | Studio positioning, featured concept work and service overview |
 | `services.html` | Service scope and enquiry entry points |
 | `work.html` | Selected concept studies and creative rationale |
-| `pricing.html` | Interactive indicative project estimator |
+| `pricing.html` | Interactive indicative estimator for selected design services |
 | `studio.html` | Studio philosophy and working principles |
 | `contact.html` | Project brief and WhatsApp hand-off |
+
+## Services represented
+
+- **Graphic design** — posters, flyers and social media assets.
+- **Brand identity** — logo design and visual identity direction.
+- **Paid social creative** — creative for Meta and TikTok campaigns.
+
+The estimator includes indicative ranges for poster/flyer design, social media packs and logo design. Brand identity and paid social campaign work are scoped and quoted after a project brief. Confirm scope, deliverables and final fees in writing before work begins.
 
 ## Technology
 
@@ -44,23 +50,17 @@ All pages share the same stylesheet and JavaScript. Keep shared assets at the re
 
 ## Key functionality
 
-### Navigation and themes
 - Full-screen navigation overlay with keyboard dismissal.
 - Persistent light/dark preference stored in local storage.
-- Responsive layouts for mobile, tablet and desktop.
-- Reduced-motion preference support.
+- Responsive layouts and reduced-motion support.
+- Multi-item pricing estimator with WhatsApp hand-off.
+- Project brief form with required-field validation and WhatsApp hand-off.
 
-### Project estimator
-The pricing page lets visitors select multiple service categories and calculates an indicative combined range in Kenyan shillings. It prepares a WhatsApp message containing the selections and estimate. It does not issue a binding quote.
+The estimator is indicative and does not issue a binding quotation. The contact form does not automatically transmit or store submissions; visitors review and send their prepared message themselves.
 
-### Project enquiry
-The contact form validates required fields and prepares the brief in WhatsApp. Visitors review and send the message themselves. The website does not automatically transmit or store enquiry submissions.
+## Portfolio accuracy
 
-## Service and portfolio accuracy
-
-The site presents graphic design, brand identity and Meta/TikTok paid social creative. Confirm project scope, deliverables, timelines and final fees in writing before work begins.
-
-The Good Form and Own the Room portfolio entries are self-initiated concept studies, not commissioned client work. Do not represent them as client projects or add unverified testimonials, performance figures or client outcomes.
+Good Form and Own the Room are self-initiated concept studies, not commissioned client projects. Do not represent them as client projects or add unverified testimonials, performance figures or client outcomes.
 
 ## Local preview
 
@@ -70,21 +70,20 @@ This is a static website. Open `index.html` in a browser or serve the repository
 
 The site is compatible with Vercel and other static hosting providers.
 
-For Vercel:
 1. Import this repository.
 2. Select **Other** as the framework preset if prompted.
-3. Leave the build and install commands empty.
-4. Use the repository root (`.`) as the output directory when an explicit output directory is required.
+3. Leave build and install commands empty.
+4. Use the repository root (`.`) as the output directory when required.
 5. Deploy.
 
-The production entry point is `index.html`. No environment variables or server-side functions are required by this implementation.
+The production entry point is `index.html`. No environment variables or server-side functions are required.
 
 ## Release checklist
 
-- Verify all internal links and page titles.
+- Verify internal links and page-specific metadata.
 - Test navigation, theme persistence and form validation on mobile and desktop.
 - Confirm WhatsApp hand-off opens with the expected brief or estimate.
-- Review service descriptions, indicative pricing and contact information before release.
+- Review service descriptions, indicative prices and contact information before release.
 - Preserve clear labelling of concept work until verified client projects are approved for publication.
 
 ---
