@@ -1116,9 +1116,23 @@ input,textarea,select{cursor:text}
 .case-note h3{font:600 clamp(24px,3vw,38px)/1 var(--display);letter-spacing:-.065em;margin:16px 0 28px}
 .case-note-grid{display:grid;gap:18px}
 .case-note-grid>div{display:grid;grid-template-columns:minmax(95px,.55fr) minmax(0,1fr);gap:16px;padding-top:14px;border-top:1px solid var(--line)}
-.case-note-grid span{font:500 9px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case-note-grid span{font:500 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .case-note-grid p{font-size:12px;line-height:1.8;margin:0;max-width:38ch}
 html[data-theme="dark"] .package-card{background:var(--paper)}
 html[data-theme="dark"] .package-price{color:var(--ink)}
 @media(max-width:900px){.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-heading{align-items:flex-start;flex-direction:column;gap:18px}.case-notes{gap:32px}}
 @media(max-width:600px){.package-grid{grid-template-columns:1fr}.package-card{min-height:230px;padding:22px}.package-card h3{margin-top:22px}.case-notes{grid-template-columns:1fr;gap:42px}.case-note-grid>div{grid-template-columns:100px minmax(0,1fr);gap:12px}.pricing-heading{margin-bottom:26px}}
+
+/* Fixes: header edge spacing, sideways scroll, squeezed service rows */
+main{overflow-x:clip}
+.contact-direct{margin-top:24px;line-height:1.8}
+.contact-direct a,.footer-links a{text-underline-offset:3px}
+.contact-direct a{text-decoration:underline}
+.footer-links{flex-wrap:wrap}
+@media (max-width:700px){
+ header.site-header.wrap{padding-left:22px;padding-right:22px}
+ .combined-services .home-service{grid-template-columns:28px minmax(0,1fr) 24px}
+ .combined-services .home-service h3,.combined-services .home-service p{grid-column:2}
+ .combined-services .home-service .arrow{grid-column:3;grid-row:1}
+ .hero-caption{flex-wrap:wrap;gap:6px}
+}
