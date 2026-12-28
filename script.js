@@ -1,16 +1,20 @@
-(()=>{
-const root=document.documentElement,body=document.body;
-const themeButton=document.querySelector('.theme-toggle'),label=themeButton?.querySelector('.theme-label'),symbol=themeButton?.querySelector('.theme-symbol');
-let saved=null;try{saved=localStorage.getItem('kc-theme')}catch(e){}
-const applyTheme=t=>{root.dataset.theme=t;if(label)label.textContent=t==='dark'?'Light mode':'Dark mode';if(symbol)symbol.textContent=t==='dark'?'☼':'◐';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#141714':'#f6f5f0')};
-applyTheme(saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-themeButton?.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('kc-theme',t)}catch(e){}});
-const toggle=document.querySelector('.menu-toggle'),panel=document.querySelector('.menu-panel');
-if(toggle&&panel){const close=()=>{body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')};toggle.addEventListener('click',()=>{const open=body.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open))});panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
-document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
-const params=new URLSearchParams(location.search),service=params.get('service'),serviceField=document.querySelector('#service');if(service&&serviceField)serviceField.value=service;
-const form=document.querySelector('#briefForm');form?.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message=['Hello Kcreatives, I would like to discuss a project.','',`Name: ${data.get('name')}`,`Business: ${data.get('business')||'Not provided'}`,`Service: ${serviceField.options[serviceField.selectedIndex].text}`,'',`Project details: ${data.get('details')}`].join('\\n');const url='https://wa.me/254769061949?text='+encodeURIComponent(message);const w=window.open(url,'_blank','noopener');if(!w)location.href=url;});
-const services=[['Poster or flyer design',500,1000],['Social media pack',1500,3000],['Logo design',2500,4000]];
-const options=document.querySelector('#priceOptions'),total=document.querySelector('#estimateTotal'),send=document.querySelector('#estimateSend'),name=document.querySelector('#estimateName');
-if(options&&total&&send){const update=()=>{const chosen=[...options.querySelectorAll('input:checked')].map(i=>services[Number(i.value)]);const lo=chosen.reduce((n,s)=>n+s[1],0),hi=chosen.reduce((n,s)=>n+s[2],0),fmt=n=>n.toLocaleString('en-KE');const estimate=chosen.length?(lo===hi?'KSh '+fmt(lo):'KSh '+fmt(lo)+'–'+fmt(hi)):'Nothing selected';total.textContent=estimate;const msg='Hello Kcreatives'+(name.value?', this is '+name.value:'')+'. '+(chosen.length?'I am interested in: '+chosen.map(s=>s[0]).join(', ')+'. Indicative estimate: '+estimate+'.':'I would like to discuss a project.');send.href='https://wa.me/254769061949?text='+encodeURIComponent(msg)};options.addEventListener('change',update);name?.addEventListener('input',update);update()}
-})();
+
+const S=[['Poster or flyer',500,1000],['Social media pack',1500,3000],['Logo design',2500,4000],['Eulogy',5000,5000],['One-page simple website',12000,12000],['Business website',25000,25000]];
+const f=n=>n.toLocaleString('en-KE'),rg=(a,b)=>a===b?f(a):`${f(a)}–${f(b)}`,$=i=>document.getElementById(i);
+if($('opts')){$('opts').innerHTML=S.map((s,i)=>`<label class="opt"><input type="checkbox" value="${i}"><span>${s[0]}</span><em>KSh ${rg(s[1],s[2])}</em></label>`).join('');
+var up=function(){const p=[...document.querySelectorAll('#opts input:checked')].map(c=>S[c.value]);let a=0,b=0;p.forEach(s=>{a+=s[1];b+=s[2]});const r=p.length?`KSh ${rg(a,b)}`:'Nothing selected';$('total').textContent=r;
+const m=`Hello Kcreatives${$('who').value?', this is '+$('who').value:''}. `+(p.length?`I’m interested in: ${p.map(s=>s[0]).join(', ')}. Estimate: ${r}.`:'I’d like to discuss a project.');
+$('send').href='https://wa.me/254769061949?text='+encodeURIComponent(m)};
+document.addEventListener('input',up);up();}
+$('y').textContent=new Date().getFullYear();
+
+const root=document.documentElement,tb=document.querySelector('.theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const label=()=>{if(tb)tb.textContent=isDark()?'Light mode':'Dark mode'};
+if(tb)tb.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kc-theme',root.dataset.theme)}catch(e){}label()});
+mq.addEventListener('change',label);label();
+
+const mb=document.querySelector('.burger'),menu=document.querySelector('nav');
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+if(mb){mb.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)})}
